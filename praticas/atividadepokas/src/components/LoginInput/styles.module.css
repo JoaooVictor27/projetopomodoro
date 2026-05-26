@@ -1,0 +1,36 @@
+.fieldWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--ink);
+  background: var(--sand);
+  border: 1.5px solid var(--ink);
+  padding: 1rem 1.2rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--clay);
+  box-shadow: 2px 2px 0 var(--clay);
+}
+
+.input::placeholder {
+  color: var(--torn);
+  font-style: italic;
+}

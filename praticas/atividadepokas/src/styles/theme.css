@@ -1,0 +1,40 @@
+/* ===================================================
+   TEMA — Chronos Pomodoro · Brutalismo Editorial
+   Paleta: Areia, Argila, Carvão, Ferrugem, Salva
+   Tipografia: Bebas Neue + Playfair Display + IBM Plex Mono + Crimson Pro
+   =================================================== */
+:root {
+  --sand: #f5efe4;
+  --sand-dark: #e8dcc8;
+  --clay: #c97b4b;
+  --clay-dark: #a05c30;
+  --ink: #1a1208;
+  --ink-muted: #4a3c28;
+  --charcoal: #2d2416;
+  --rust: #b84c27;
+  --sage: #5e7460;
+  --cream: #fdf8f0;
+  --torn: #d4c5aa;
+
+  --paper-shadow: 4px 4px 0px #1a1208;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-editorial: 'Playfair Display', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Crimson Pro', serif;
+
+  /* Aliases semânticos para compatibilidade com componentes */
+  --primary: var(--clay);
+  --primary-light: var(--sand-dark);
+  --primary-dark: var(--clay-dark);
+  --text-default: var(--ink);
+  --text-muted: var(--ink-muted);
+  --success: var(--sage);
+  --warning: var(--clay);
+  --error: var(--rust);
+  --info: var(--charcoal);
+
+  --text-over-primary: var(--cream);
+  --disabled: var(--torn);
+  --text-disabled: var(--ink-muted);
+}
