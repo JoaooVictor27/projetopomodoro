@@ -1,0 +1,359 @@
+/* ─── Login Page — Glassmorphism / Indigo-Violet ──────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+/* ─── Scene ─────────────────────────────────────────────────────────────── */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #e8e6f0;
+  position: relative;
+  overflow: hidden;
+  background: #09070f;
+}
+
+/* Animated gradient orbs */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.container::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 60, 219, 0.35) 0%, transparent 70%);
+  top: -150px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.container::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(180, 60, 219, 0.25) 0%, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -7s;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.08); }
+}
+
+/* ─── Clock Ring (signature element) ───────────────────────────────────── */
+
+.clockRing {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 80, 255, 0.12);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.clockRing::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(120, 80, 255, 0.08);
+}
+
+/* ─── Card ──────────────────────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 2.75rem 2.5rem 2.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(120, 80, 255, 0.08),
+    0 32px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Brand / Title ─────────────────────────────────────────────────────── */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.brandDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7c4dff;
+  box-shadow: 0 0 12px rgba(124, 77, 255, 0.8);
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f0eeff;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1;
+}
+
+/* ─── Form ──────────────────────────────────────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Floating label pattern */
+.inputGroup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.inputGroup label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 0.875rem;
+  color: rgba(200, 195, 230, 0.5);
+  pointer-events: none;
+  transition: all 0.18s ease;
+  z-index: 1;
+}
+
+/* When input has value or focus, lift the label */
+.inputGroup input:focus ~ label,
+.inputGroup input:not(:placeholder-shown) ~ label {
+  top: -8px;
+  left: 10px;
+  font-size: 0.72rem;
+  color: #9c78ff;
+  background: #100d1a;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.inputGroup input {
+  padding: 0.875rem 0.9rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-family: 'Inter', sans-serif;
+  color: #ede8ff;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputGroup input::placeholder {
+  color: transparent; /* hidden — label acts as placeholder */
+}
+
+.inputGroup input:focus {
+  border-color: rgba(124, 77, 255, 0.6);
+  background: rgba(124, 77, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(124, 77, 255, 0.12);
+}
+
+/* ─── Password wrapper ──────────────────────────────────────────────────── */
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.passwordWrapper input {
+  padding-right: 4.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.togglePasswordBtn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: rgba(180, 160, 255, 0.55);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s;
+  text-transform: uppercase;
+}
+
+.togglePasswordBtn:hover {
+  color: #9c78ff;
+}
+
+/* ─── Primary Button ────────────────────────────────────────────────────── */
+
+.button {
+  position: relative;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #6e3bff 0%, #9c4fff 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  letter-spacing: 0.01em;
+  transition: opacity 0.18s, transform 0.12s, box-shadow 0.18s;
+  box-shadow: 0 4px 20px rgba(110, 59, 255, 0.4);
+  overflow: hidden;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.button:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(110, 59, 255, 0.55);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ─── Actions / Link Buttons ────────────────────────────────────────────── */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  color: rgba(190, 175, 255, 0.6);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s;
+  padding: 0.2rem 0;
+  text-align: left;
+}
+
+.linkButton:hover {
+  color: #c2aeff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Feedback Banner ───────────────────────────────────────────────────── */
+
+.feedback {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.success {
+  background: rgba(56, 200, 128, 0.12);
+  border: 1px solid rgba(56, 200, 128, 0.3);
+  color: #5de8a8;
+}
+
+.error {
+  background: rgba(255, 80, 100, 0.1);
+  border: 1px solid rgba(255, 80, 100, 0.25);
+  color: #ff8a9a;
+}
+
+/* ─── Description Text ──────────────────────────────────────────────────── */
+
+.description {
+  color: rgba(190, 180, 220, 0.65);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── Dev Box ───────────────────────────────────────────────────────────── */
+
+.devBox {
+  margin-top: 1.25rem;
+  background: rgba(124, 77, 255, 0.07);
+  border: 1px dashed rgba(124, 77, 255, 0.35);
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: rgba(210, 200, 240, 0.8);
+  font-family: 'Inter', sans-serif;
+}
+
+.devBox strong {
+  color: #9c78ff;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+}
+
+.devToken {
+  display: block;
+  word-break: break-all;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  color: #6adbb8;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.72rem;
+  margin-top: 0.5rem;
+}
