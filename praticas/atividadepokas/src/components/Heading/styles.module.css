@@ -1,0 +1,7 @@
+.heading {
+  font-family: var(--font-editorial);
+  font-weight: 900;
+  font-size: 2.8rem;
+  color: var(--ink);
+  line-height: 1.1;
+}

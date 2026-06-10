@@ -1,0 +1,35 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--ink-muted);
+}
+
+.input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--ink);
+  background: var(--sand);
+  border: none;
+  border-bottom: 2px solid var(--ink);
+  padding: 0.8rem 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input::placeholder {
+  color: var(--torn);
+  font-style: italic;
+}
+
+.input:focus {
+  border-bottom-color: var(--clay);
+}
